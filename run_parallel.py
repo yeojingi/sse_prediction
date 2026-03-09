@@ -18,7 +18,9 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from sample.config import DATA_DIR, SAMPLE_SIZE, BATCH_SIZE, VOCAB_SIZE, NUM_CLASSES, PAD_IDX
+from sample.config import SAMPLE_SIZE, BATCH_SIZE, VOCAB_SIZE, NUM_CLASSES, PAD_IDX
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 from sample.dataset import SSEDataset, collate_fn
 from sample.models import CNNBaseline, TransformerEncoderSSE, DecoderOnlySSE
 from sample.train import run_experiment, predict_sequence

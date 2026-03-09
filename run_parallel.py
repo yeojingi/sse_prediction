@@ -61,7 +61,7 @@ def worker(rank, gpu_id, model_name, result_queue, log_dir):
     print(f"[{model_name}] Starting on {device}")
 
     # ── Data ──────────────────────────────────────────────────
-    train_df_full = pd.read_csv(os.path.join(DATA_DIR, 'secondary_structure.train.csv'))
+    train_df_full = pd.read_csv(os.path.join(DATA_DIR, 'secondary_structure.train.csv'), dtype={'label': str})
     train_df = train_df_full.sample(n=SAMPLE_SIZE, random_state=42).reset_index(drop=True)
     valid_df = train_df.copy()
 
@@ -108,7 +108,7 @@ def worker(rank, gpu_id, model_name, result_queue, log_dir):
     best_loss  = min(history['train_loss'])
 
     # ── Sample predictions ────────────────────────────────────
-    train_df_pred = pd.read_csv(os.path.join(DATA_DIR, 'secondary_structure.train.csv'))
+    train_df_pred = pd.read_csv(os.path.join(DATA_DIR, 'secondary_structure.train.csv'), dtype={'label': str})
     train_df_pred = train_df_pred.sample(n=SAMPLE_SIZE, random_state=42).reset_index(drop=True)
 
     predictions = []

@@ -1,0 +1,12 @@
+name: sse_prediction
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - numpy>=1.24
+    - pandas>=2.0
+    - torch>=2.0
+    - matplotlib>=3.7

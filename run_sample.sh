@@ -7,7 +7,7 @@
 srun \
   -p gpu \
   -w vision \
-  --gres=gpu:4 \
+  --gres=gpu:3 \
   --ntasks=1 \
   --cpus-per-task=8 \
   --mem=32G \

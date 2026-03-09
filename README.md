@@ -10,7 +10,7 @@ Each CSV contains:
 - `seq`: amino acid sequence
 - `label`: per-residue secondary structure label (`0` = Coil, `1` = Strand, `2` = Helix)
 
-The data files are symlinked into the `data/` folder from the ProteinBERT data directory.
+The data files are copied into the `data/` folder directly from the ProteinBERT repository.
 
 ## Project Structure
 
